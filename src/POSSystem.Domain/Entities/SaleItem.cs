@@ -11,6 +11,7 @@ public class SaleItem : BaseEntity
     public Product Product { get; set; } = null!;
 
     public string ProductName { get; set; } = string.Empty;
+    public string? ProductNameSi { get; set; }
     public decimal Quantity { get; set; }
     public decimal UnitPrice { get; set; }
     public decimal DiscountAmount { get; set; }

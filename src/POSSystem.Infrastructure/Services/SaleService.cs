@@ -308,6 +308,7 @@ public class SaleService : ISaleService
             .Include(s => s.Customer)
             .Include(s => s.Terminal)
             .Include(s => s.Items)
+                .ThenInclude(i => i.Product)
             .Include(s => s.Payments)
             .FirstOrDefaultAsync(s => s.Id == id);
 
@@ -320,6 +321,7 @@ public class SaleService : ISaleService
                 .Include(s => s.Customer)
                 .Include(s => s.Terminal)
                 .Include(s => s.Items)
+                    .ThenInclude(i => i.Product)
                 .Include(s => s.Payments)
                 .FirstOrDefaultAsync(s => s.Id == id);
         }
@@ -429,6 +431,7 @@ public class SaleService : ISaleService
             {
                 ProductId = product.Id,
                 ProductName = product.Name,
+                ProductNameSi = product.NameSi,
                 Quantity = itemRequest.Quantity,
                 UnitPrice = unitPrice,
                 DiscountAmount = itemRequest.DiscountAmount,
@@ -1159,7 +1162,8 @@ public class SaleService : ISaleService
             sale.Notes,
             sale.Items.Select(i => new SaleItemDto(
                 i.Id, i.ProductId, i.ProductName, i.Quantity, i.UnitPrice, i.DiscountAmount, i.TaxAmount, i.LineTotal,
-                i.PromotionId, i.PromotionName, i.PromotionDiscountAmount, i.ReturnedQuantity, i.FreeQuantity)).ToList(),
+                i.PromotionId, i.PromotionName, i.PromotionDiscountAmount, i.ReturnedQuantity, i.FreeQuantity,
+                i.ProductNameSi ?? i.Product?.NameSi)).ToList(),
             sale.Payments.Select(p => new SalePaymentDto(p.Id, p.Method, p.Amount, p.ReferenceNumber, p.PaymentDate)).ToList(),
             sale.RefundedAmount);
     }
