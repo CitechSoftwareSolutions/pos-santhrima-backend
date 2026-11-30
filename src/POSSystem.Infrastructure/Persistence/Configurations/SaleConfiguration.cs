@@ -48,6 +48,7 @@ public class SaleItemConfiguration : IEntityTypeConfiguration<SaleItem>
         builder.HasKey(i => i.Id);
 
         builder.Property(i => i.ProductName).IsRequired().HasMaxLength(200);
+        builder.Property(i => i.ProductNameSi).HasMaxLength(300);
         builder.Property(i => i.Quantity).HasColumnType("numeric(18,3)");
         builder.Property(i => i.UnitPrice).HasColumnType("numeric(18,2)");
         builder.Property(i => i.DiscountAmount).HasColumnType("numeric(18,2)");

@@ -34,7 +34,8 @@ public record SaleItemDto(
     string? PromotionName,
     decimal PromotionDiscountAmount,
     decimal ReturnedQuantity = 0,
-    decimal FreeQuantity = 0);
+    decimal FreeQuantity = 0,
+    string? ProductNameSi = null);
 
 public record ReturnSaleItemRequest(
     Guid SaleItemId,
